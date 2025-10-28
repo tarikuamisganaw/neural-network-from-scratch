@@ -1,23 +1,17 @@
+import numpy as np
+import pandas as pd
 
-import numpy as np 
-import pandas as pd 
-from matplotlib import pyplot as plt
-
-#Load data
-data=pd.read_csv('train.csv')
-data.head()
-
-# Shuffle and split
+df = pd.read_csv('train.csv')
+data = np.array(df) 
 np.random.shuffle(data)
-m, n = data.shape
+m, n = data.shape  
 data_dev = data[0:1000].T
 y_dev = data_dev[0]
-x_dev = data_dev[1:n]
-x_dev = x_dev / 255.0  
+x_dev = data_dev[1:n] / 255.0
+
 data_train = data[1000:m].T
 y_train = data_train[0]
-x_train = data_train[1:n]
-x_train = x_train / 255.0 
+x_train = data_train[1:n] / 255.0
 
 # Initialize parameters
 def init_params():
